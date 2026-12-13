@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">◎</div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tag">Protocols that record no token yet, ranked by what their launch would be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="controls" aria-label="Filters">
+  <input id="search" type="search" placeholder="Search protocol, category, chain…" aria-label="Search">
+  <select id="category" aria-label="Category"></select>
+  <select id="minTvl" aria-label="Minimum TVL">
+    <option value="0">Any TVL</option>
+    <option value="10000000">TVL ≥ $10M</option>
+    <option value="50000000">TVL ≥ $50M (watchlist floor)</option>
+    <option value="250000000">TVL ≥ $250M</option>
+    <option value="1000000000">TVL ≥ $1B</option>
+  </select>
+  <select id="cost" aria-label="Farm cost">
+    <option value="">Any farm cost</option>
+    <option value="low">Low cost</option>
+    <option value="medium">Medium cost</option>
+    <option value="high">High cost</option>
+  </select>
+  <select id="confidence" aria-label="Confidence">
+    <option value="">Any confidence</option>
+    <option value="high">High confidence</option>
+    <option value="medium">Medium confidence</option>
+    <option value="low">Low confidence</option>
+  </select>
+  <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <span id="count" class="count"></span>
+</section>
+
+<main>
+  <section class="board" aria-label="Ranked board">
+    <table>
+      <thead><tr>
+        <th data-sort="rank">#</th>
+        <th data-sort="name">Protocol</th>
+        <th data-sort="implied_value_usd">Implied value</th>
+        <th data-sort="tvl_usd">TVL</th>
+        <th data-sort="change_7d">7d</th>
+        <th data-sort="launch_probability">Launch prob.</th>
+        <th>Farm</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint">Click a row for the full detail: value math, signals and the farm plan. Click a column to sort.</p>
+  </section>
+
+  <aside id="detail" class="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="method" id="method"></section>
+
+<footer>
+  <p>Snapshot data: DefiLlama protocol list, frozen for this board. “Records no token” means DefiLlama
+  lists no token for it — evidence, not proof. Implied values are this radar’s model, not a prediction
+  and not financial advice. Farming can lose money; never farm with funds you cannot afford to lock.</p>
+</footer>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
